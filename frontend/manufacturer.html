@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chain Proof | Manufacturer Console</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="page-header panel compact">
+        <div>
+          <p class="eyebrow">Manufacturer Portal</p>
+          <h1>Manufacturer Console</h1>
+          <p class="subtitle">Register products, update lifecycle status, and generate QR proofs.</p>
+        </div>
+        <a class="btn btn-ghost" href="./index.html">Back to Home</a>
+      </header>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Wallet Connection</h2>
+        </div>
+
+        <button id="connectWalletBtn" class="btn btn-primary">Connect MetaMask</button>
+
+        <div class="info-row top-space">
+          <span class="label">Connected Wallet</span>
+          <code id="walletAddress">Not connected</code>
+        </div>
+
+        <p id="unauthorizedMessage" class="status status-error hidden">Unauthorized Wallet</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Register Product</h2>
+        </div>
+
+        <form id="registerForm" class="form-grid">
+          <label>
+            Product Name
+            <input id="productName" type="text" required />
+          </label>
+
+          <label>
+            Serial
+            <input id="serial" type="text" required />
+          </label>
+
+          <label>
+            Batch
+            <input id="batch" type="text" required />
+          </label>
+
+          <button id="registerBtn" class="btn btn-primary">Register Product</button>
+        </form>
+
+        <p id="registerStatus" class="status hidden"></p>
+
+        <div id="txHashWrap" class="tx-wrap hidden">
+          <span class="label">Transaction Hash</span>
+          <a id="txHash" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <p id="registerError" class="status status-error hidden"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Update Product Status</h2>
+        </div>
+
+        <form id="statusForm" class="form-grid">
+          <label>
+            Serial
+            <input id="statusSerial" type="text" required />
+          </label>
+
+          <label>
+            Status
+            <select id="statusValue">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </label>
+
+          <button id="statusBtn" class="btn btn-secondary">Update Status</button>
+        </form>
+
+        <p id="statusResult" class="status hidden"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Product QR</h2>
+        </div>
+
+        <div id="qrSection" class="qr-section" style="display: none">
+          <div id="qrBox" class="qr-box"></div>
+          <div class="button-row">
+            <button id="btnDownloadQr" class="btn btn-secondary">Download QR</button>
+            <button id="btnPrintQr" class="btn btn-ghost">Print QR</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <script type="module" src="./assets/contract.js"></script>
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

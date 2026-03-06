@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chain Proof | Verify Product</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+    <main class="app-shell verify-shell">
+      <header class="page-header panel compact">
+        <div>
+          <p class="eyebrow">Public Verification</p>
+          <h1>Verify Product Authenticity</h1>
+          <p class="subtitle">Enter the product serial to validate on-chain registration records.</p>
+        </div>
+        <a class="btn btn-ghost" href="./index.html">Back to Home</a>
+      </header>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Verification Request</h2>
+        </div>
+
+        <form id="verifyForm" class="form-grid verify-form">
+          <label>
+            Product Serial
+            <input id="verifySerial" type="text" required />
+          </label>
+
+          <button id="verifyBtn" class="btn btn-primary">Verify Product</button>
+        </form>
+
+        <p id="verifyStatus" class="status hidden"></p>
+        <p id="verifyError" class="status status-error hidden"></p>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="section-header">
+          <h2>Verification Result</h2>
+        </div>
+
+        <div id="verifyResult" class="result-grid result-card muted">No verification yet</div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+
+    <script type="module" src="./assets/contract.js"></script>
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
